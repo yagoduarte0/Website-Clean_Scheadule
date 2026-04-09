@@ -48,9 +48,9 @@
 <!-- ── Page Hero ───────────────────────────────────────────── -->
 <div class="page-hero" role="banner">
   <div class="container">
-    <span class="section-label">Online Booking</span>
-    <h1>Book Your Cleaning</h1>
-    <p>Complete the 3 quick steps below and we'll send your personalized quote within 24 hours.</p>
+    <span class="section-label">Free Quote Request</span>
+    <h1>Request Your Cleaning Quote</h1>
+    <p>Fill out the form below. We'll visit your property, assess the condition, and send your personalized quote — you only confirm after you approve the price.</p>
   </div>
 </div>
 
@@ -188,10 +188,12 @@
               <label class="form-label" for="cleaningType">Cleaning Type <span class="required">*</span></label>
               <select class="form-control" id="cleaningType" name="cleaningType" data-required>
                 <option value="">Select type…</option>
-                <option value="Standard Clean">Standard Clean</option>
-                <option value="Deep Clean">Deep Clean</option>
-                <option value="Move-In / Move-Out Clean">Move-In / Move-Out Clean</option>
-                <option value="Post-Renovation Clean">Post-Renovation Clean</option>
+                <option value="Routine Cleaning">Routine Cleaning — from $120</option>
+                <option value="Deep / Spring Cleaning">Deep / Spring Cleaning — from $200</option>
+                <option value="Move Out / In Cleaning">Move Out / In Cleaning — from $250</option>
+                <option value="Disinfection Cleaning">Disinfection Cleaning — from $350</option>
+                <option value="Carpet Cleaning">Carpet Cleaning — $35/room</option>
+                <option value="Other / Multiple Services">Other / Multiple Services</option>
               </select>
               <span class="form-error" role="alert"></span>
             </div>
@@ -315,7 +317,7 @@
 
           <div class="alert alert-info">
             <span aria-hidden="true">ℹ️</span>
-            After you submit, our team will review your request and contact you within <strong>24 hours</strong> with your personalized quote. No payment is required at this stage.
+            <span>After you submit, we'll <strong>visit your property</strong> to assess the condition and provide a personalized quote. <strong>No payment required</strong> — you only confirm after approving the price. Starting prices: Routine $120 · Deep $200 · Move Out $250 · Disinfection $350.</span>
           </div>
 
           <div class="step-actions">
@@ -324,7 +326,7 @@
               Back
             </button>
             <button type="submit" class="btn btn-primary btn-lg">
-              Submit Booking Request
+              Submit Quote Request
               <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </button>
           </div>
@@ -391,6 +393,18 @@
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
       dateInput.min = tomorrow.toISOString().split('T')[0];
+    }
+
+    // Pré-preenche tipo de limpeza via URL (?type=Deep+Spring+Cleaning)
+    const urlType = new URLSearchParams(window.location.search).get('type');
+    if (urlType) {
+      const select = document.getElementById('cleaningType');
+      if (select) {
+        const match = Array.from(select.options).find(o =>
+          o.value.toLowerCase().replace(/\s+/g,'') === decodeURIComponent(urlType).toLowerCase().replace(/\s+/g,'')
+        );
+        if (match) select.value = match.value;
+      }
     }
 
     // ── Submit do booking ──────────────────────────────────

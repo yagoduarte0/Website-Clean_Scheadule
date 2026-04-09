@@ -383,22 +383,38 @@
 
       setLoading(btn, true);
       try {
+        const firstName   = document.getElementById('applicantFirstName').value.trim();
+        const lastName    = document.getElementById('applicantLastName').value.trim();
+        const email       = document.getElementById('applicantEmail').value.trim();
+        const phone       = document.getElementById('applicantPhone').value.trim();
+        const position    = document.getElementById('position').value;
+        const experience  = document.getElementById('experience').value;
+        const coverLetter = document.getElementById('coverLetter').value.trim();
+
         // Upload do currículo (se houver)
         let resumeUrl = null;
         if (resumeInput?.files?.length) {
           resumeUrl = await uploadResume(resumeInput.files[0]);
         }
 
-        await submitJobApplication({
-          firstName:   document.getElementById('applicantFirstName').value.trim(),
-          lastName:    document.getElementById('applicantLastName').value.trim(),
-          email:       document.getElementById('applicantEmail').value.trim(),
-          phone:       document.getElementById('applicantPhone').value.trim(),
-          position:    document.getElementById('position').value,
-          experience:  document.getElementById('experience').value,
-          coverLetter: document.getElementById('coverLetter').value.trim(),
-          resumeUrl,
-        });
+        // 1 — Salva no banco Supabase
+        await submitJobApplication({ firstName, lastName, email, phone, position, experience, coverLetter, resumeUrl });
+
+        // 2 — Envia notificação por email para mgcleaningnevada@gmail.com
+        await fetch('https://formsubmit.co/ajax/mgcleaningnevada@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            _subject:    `Nova candidatura SparkleHome: ${position} — ${firstName} ${lastName}`,
+            Nome:        `${firstName} ${lastName}`,
+            Email:       email,
+            Telefone:    phone,
+            Cargo:       position,
+            Experiência: experience,
+            'Carta de Apresentação': coverLetter,
+            Currículo:   resumeUrl || 'Não enviado',
+          })
+        }).catch(() => {}); // Falha silenciosa — candidatura já está no banco
 
         // Feedback de sucesso
         appForm.innerHTML = `
