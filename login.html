@@ -226,31 +226,109 @@
 </main>
 
 <script src="app.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    // Tab switch links inside forms
-    document.querySelectorAll('.auth-tab-switch').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.target;
-        document.querySelectorAll('.auth-tab').forEach(t => {
-          t.classList.toggle('active', t.dataset.target === target);
-        });
-        document.querySelectorAll('.auth-form').forEach(f => {
-          f.classList.toggle('active', f.id === target);
-        });
-      });
+<script type="module">
+  import { loginUser, registerUser, getCurrentUser, setLoading, updateNavbarAuth, supabase }
+    from './supabase.js';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+
+    // Redireciona se já logado
+    const user = await getCurrentUser();
+    if (user) { window.location.href = 'index.html'; return; }
+    await updateNavbarAuth();
+
+    // ── Containers de feedback ─────────────────────────────
+    const card = document.querySelector('.auth-card');
+    const tabs  = card.querySelector('.auth-tabs');
+    ['authError','authSuccess'].forEach(id => {
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = `alert ${id === 'authError' ? 'alert-error' : 'alert-success'} hidden`;
+      div.style.marginTop = '.75rem';
+      tabs.after(div);
     });
 
-    // Forgot password mock
-    document.querySelector('.forgot-link')?.addEventListener('click', e => {
+    function showMsg(id, msg) {
+      ['authError','authSuccess'].forEach(i => document.getElementById(i).classList.add('hidden'));
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    // ── Troca de abas ──────────────────────────────────────
+    function switchTab(targetId) {
+      document.querySelectorAll('.auth-tab').forEach(t =>
+        t.classList.toggle('active', t.dataset.target === targetId));
+      document.querySelectorAll('.auth-form').forEach(f =>
+        f.classList.toggle('active', f.id === targetId));
+      ['authError','authSuccess'].forEach(i => document.getElementById(i).classList.add('hidden'));
+    }
+    document.querySelectorAll('.auth-tab, .auth-tab-switch').forEach(btn =>
+      btn.addEventListener('click', () => switchTab(btn.dataset.target)));
+
+    // ── LOGIN ──────────────────────────────────────────────
+    const loginFormEl = document.querySelector('#loginForm form');
+    loginFormEl?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail')?.value;
-      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert(`A password reset link has been sent to ${email}. (Demo mode)`);
-      } else {
-        alert('Please enter your email address in the field above first.');
+      const btn   = loginFormEl.querySelector('[type=submit]');
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass  = document.getElementById('loginPassword').value;
+      if (!email || !pass) { showMsg('authError', 'Preencha email e senha.'); return; }
+      setLoading(btn, true);
+      try {
+        await loginUser({ email, password: pass });
+        showMsg('authSuccess', 'Login realizado! Redirecionando…');
+        setTimeout(() => window.location.href = 'index.html', 1200);
+      } catch (err) {
+        showMsg('authError', err.message || 'Falha no login. Verifique suas credenciais.');
+        setLoading(btn, false);
       }
     });
+
+    // ── REGISTER ───────────────────────────────────────────
+    const regFormEl = document.querySelector('#registerForm form');
+    regFormEl?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn       = regFormEl.querySelector('[type=submit]');
+      const firstName = document.getElementById('regFirstName').value.trim();
+      const lastName  = document.getElementById('regLastName').value.trim();
+      const email     = document.getElementById('regEmail').value.trim();
+      const phone     = document.getElementById('regPhone').value.trim();
+      const password  = document.getElementById('regPassword').value;
+      const confirm   = document.getElementById('regConfirmPassword').value;
+      const agreed    = document.getElementById('agreeTerms').checked;
+
+      if (!firstName || !lastName || !email || !phone || !password)
+        return showMsg('authError', 'Preencha todos os campos obrigatórios.');
+      if (password.length < 8)
+        return showMsg('authError', 'A senha precisa ter pelo menos 8 caracteres.');
+      if (password !== confirm)
+        return showMsg('authError', 'As senhas não coincidem.');
+      if (!agreed)
+        return showMsg('authError', 'Você precisa concordar com os Termos de Serviço.');
+
+      setLoading(btn, true);
+      try {
+        await registerUser({ firstName, lastName, email, phone, password });
+        showMsg('authSuccess', 'Conta criada! Verifique seu e-mail para confirmar o cadastro.');
+        regFormEl.reset();
+      } catch (err) {
+        showMsg('authError', err.message || 'Falha no cadastro. Tente novamente.');
+      }
+      setLoading(btn, false);
+    });
+
+    // ── Forgot Password ────────────────────────────────────
+    document.querySelector('.forgot-link')?.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail')?.value.trim();
+      if (!email) return showMsg('authError', 'Insira seu email no campo acima primeiro.');
+      const { error } = await supabase.auth.resetPasswordForEmail(email,
+        { redirectTo: window.location.origin + '/login.html' });
+      if (error) showMsg('authError', error.message);
+      else showMsg('authSuccess', `Link de redefinição enviado para ${email}.`);
+    });
+
   });
 </script>
 </body>

@@ -360,5 +360,61 @@
 </footer>
 
 <script src="app.js"></script>
+<script type="module">
+  import { submitJobApplication, uploadResume, updateNavbarAuth, setLoading } from './supabase.js';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await updateNavbarAuth();
+
+    // Atualiza label do resume ao selecionar arquivo
+    const resumeInput = document.getElementById('resumeUpload');
+    resumeInput?.addEventListener('change', () => {
+      const label = document.getElementById('resumeLabel');
+      if (label) label.textContent = resumeInput.files[0]?.name || 'PDF, DOC, or DOCX — max 5MB';
+    });
+
+    // ── Submit da candidatura ──────────────────────────────
+    const appForm = document.getElementById('applicationForm');
+    appForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = appForm.querySelector('[type=submit]');
+      const agreed = document.getElementById('appAgreeTerms').checked;
+      if (!agreed) { alert('Você precisa concordar com a Política de Privacidade.'); return; }
+
+      setLoading(btn, true);
+      try {
+        // Upload do currículo (se houver)
+        let resumeUrl = null;
+        if (resumeInput?.files?.length) {
+          resumeUrl = await uploadResume(resumeInput.files[0]);
+        }
+
+        await submitJobApplication({
+          firstName:   document.getElementById('applicantFirstName').value.trim(),
+          lastName:    document.getElementById('applicantLastName').value.trim(),
+          email:       document.getElementById('applicantEmail').value.trim(),
+          phone:       document.getElementById('applicantPhone').value.trim(),
+          position:    document.getElementById('position').value,
+          experience:  document.getElementById('experience').value,
+          coverLetter: document.getElementById('coverLetter').value.trim(),
+          resumeUrl,
+        });
+
+        // Feedback de sucesso
+        appForm.innerHTML = `
+          <div class="confirmation-box">
+            <div class="confirmation-icon">✅</div>
+            <h2>Application Received!</h2>
+            <p>Thank you for applying to SparkleHome. Our team will review your application and get back to you within 3–5 business days.</p>
+            <a href="index.html" class="btn btn-primary" style="margin-top:1.5rem;">Back to Home</a>
+          </div>`;
+
+      } catch (err) {
+        alert('Erro ao enviar candidatura: ' + (err.message || 'Tente novamente.'));
+        setLoading(btn, false);
+      }
+    });
+  });
+</script>
 </body>
 </html>

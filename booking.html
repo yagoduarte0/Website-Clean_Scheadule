@@ -379,17 +379,67 @@
 </footer>
 
 <script src="app.js"></script>
-<script>
-  // Set min date to today
-  document.addEventListener('DOMContentLoaded', () => {
+<script type="module">
+  import { submitBooking, uploadPhotos, updateNavbarAuth, setLoading } from './supabase.js';
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await updateNavbarAuth();
+
+    // Min date = amanhã
     const dateInput = document.getElementById('cleanDate');
     if (dateInput) {
-      const today = new Date();
-      const yyyy = today.getFullYear();
-      const mm = String(today.getMonth() + 1).padStart(2, '0');
-      const dd = String(today.getDate() + 1).padStart(2, '0');
-      dateInput.min = `${yyyy}-${mm}-${dd}`;
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.min = tomorrow.toISOString().split('T')[0];
     }
+
+    // ── Submit do booking ──────────────────────────────────
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = bookingForm.querySelector('[type=submit]');
+      setLoading(btn, true);
+
+      try {
+        // Upload de fotos (se houver)
+        const photoInput = document.getElementById('photoInput');
+        let photoUrls = [];
+        if (photoInput?.files?.length) {
+          photoUrls = await uploadPhotos(Array.from(photoInput.files));
+        }
+
+        const booking = await submitBooking({
+          fullName:            document.getElementById('fullName').value.trim(),
+          email:               document.getElementById('email').value.trim(),
+          phone:               document.getElementById('phone').value.trim(),
+          address:             document.getElementById('address').value.trim(),
+          bedrooms:            document.getElementById('bedrooms').value,
+          bathrooms:           document.getElementById('bathrooms').value,
+          livingRooms:         document.getElementById('livingRooms').value,
+          area:                document.getElementById('area').value,
+          cleaningType:        document.getElementById('cleaningType').value,
+          specialInstructions: document.getElementById('specialInstructions').value.trim(),
+          photoUrls,
+          cleanDate:           document.getElementById('cleanDate').value,
+          timeSlot:            document.getElementById('timeSlot').value,
+          additionalNotes:     document.getElementById('additionalNotes').value.trim(),
+        });
+
+        // Mostra confirmação
+        const confirmPanel = document.getElementById('step4') || document.querySelector('.confirmation-box');
+        if (confirmPanel) {
+          document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+          confirmPanel.classList.add('active');
+          document.querySelectorAll('.step-item').forEach(s => s.classList.add('done'));
+        } else {
+          alert(`Agendamento enviado! ID: ${booking.id}`);
+        }
+
+      } catch (err) {
+        alert('Erro ao enviar agendamento: ' + (err.message || 'Tente novamente.'));
+        setLoading(btn, false);
+      }
+    });
   });
 </script>
 </body>
