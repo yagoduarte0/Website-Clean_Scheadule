@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Cleaning — SparkleHome</title>
+  <meta name="description" content="Schedule your professional house cleaning in minutes. Fill in your details and we'll provide a personalized quote within 24 hours." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ── Mobile nav overlay ──────────────────────────────────── -->
+<div class="mobile-nav-overlay" id="mobileOverlay"></div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <a href="index.html"        class="nav-link">Home</a>
+  <a href="booking.html"      class="nav-link active">Book Now</a>
+  <a href="index.html#gallery"class="nav-link">Gallery</a>
+  <a href="work-with-us.html" class="nav-link">Work With Us</a>
+  <a href="login.html"        class="nav-link">Login</a>
+  <a href="booking.html"      class="btn btn-primary nav-cta">Book a Cleaning</a>
+</nav>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<header class="navbar" role="banner">
+  <div class="container navbar-inner">
+    <a href="index.html" class="navbar-logo" aria-label="SparkleHome home">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L9 9H2l5.5 4-2.1 6.5L12 16l6.6 3.5L16.5 13 22 9h-7L12 2z"/></svg>
+      </div>
+      Sparkle<span>Home</span>
+    </a>
+    <nav class="navbar-nav" aria-label="Main navigation">
+      <a href="index.html"        class="nav-link">Home</a>
+      <a href="booking.html"      class="nav-link active">Book Now</a>
+      <a href="index.html#gallery"class="nav-link">Gallery</a>
+      <a href="work-with-us.html" class="nav-link">Work With Us</a>
+      <a href="login.html"        class="nav-link">Login</a>
+      <a href="booking.html"      class="nav-link nav-cta">Book a Cleaning</a>
+    </nav>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ── Page Hero ───────────────────────────────────────────── -->
+<div class="page-hero" role="banner">
+  <div class="container">
+    <span class="section-label">Online Booking</span>
+    <h1>Book Your Cleaning</h1>
+    <p>Complete the 3 quick steps below and we'll send your personalized quote within 24 hours.</p>
+  </div>
+</div>
+
+<!-- ── Booking Form ─────────────────────────────────────────── -->
+<main class="booking-page">
+  <div class="container">
+    <div class="booking-card">
+
+      <!-- Progress -->
+      <div class="step-progress" role="list" aria-label="Booking steps">
+
+        <div class="step-item active" id="stepIndicator1" role="listitem">
+          <div class="step-circle" aria-label="Step 1">1</div>
+          <div class="step-label">Your Info</div>
+        </div>
+
+        <div class="step-connector" id="connector1" aria-hidden="true"></div>
+
+        <div class="step-item" id="stepIndicator2" role="listitem">
+          <div class="step-circle" aria-label="Step 2">2</div>
+          <div class="step-label">House Details</div>
+        </div>
+
+        <div class="step-connector" id="connector2" aria-hidden="true"></div>
+
+        <div class="step-item" id="stepIndicator3" role="listitem">
+          <div class="step-circle" aria-label="Step 3">3</div>
+          <div class="step-label">Schedule</div>
+        </div>
+
+      </div>
+
+      <!-- Form -->
+      <form id="bookingForm" novalidate>
+
+        <!-- ── Step 1: Personal Info ──────────────────────── -->
+        <div class="step-panel active" id="step1" role="group" aria-labelledby="step1Heading">
+          <h3 id="step1Heading" style="color:var(--primary);margin-bottom:1.5rem;">Personal Information</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name <span class="required">*</span></label>
+              <input class="form-control" type="text" id="fullName" name="fullName"
+                placeholder="Jane Doe" autocomplete="name"
+                data-required data-min-len="2" />
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address <span class="required">*</span></label>
+              <input class="form-control" type="email" id="email" name="email"
+                placeholder="jane@example.com" autocomplete="email"
+                data-required data-email />
+              <span class="form-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="phone">Phone Number <span class="required">*</span></label>
+              <input class="form-control" type="tel" id="phone" name="phone"
+                placeholder="(512) 555-0100" autocomplete="tel"
+                data-required data-phone />
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="address">Service Address <span class="required">*</span></label>
+              <input class="form-control" type="text" id="address" name="address"
+                placeholder="1234 Main St, Austin, TX 78701" autocomplete="street-address"
+                data-required />
+              <span class="form-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="step-actions">
+            <span style="font-size:.83rem;color:var(--muted);">Step 1 of 3</span>
+            <button type="button" class="btn btn-primary btn-next">
+              Next: House Details
+              <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Step 2: House Details ──────────────────────── -->
+        <div class="step-panel" id="step2" role="group" aria-labelledby="step2Heading">
+          <h3 id="step2Heading" style="color:var(--primary);margin-bottom:1.5rem;">House Details</h3>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label class="form-label" for="bedrooms">Bedrooms <span class="required">*</span></label>
+              <select class="form-control" id="bedrooms" name="bedrooms" data-required>
+                <option value="">Select…</option>
+                <option value="Studio">Studio</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5+">5+</option>
+              </select>
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="bathrooms">Bathrooms <span class="required">*</span></label>
+              <select class="form-control" id="bathrooms" name="bathrooms" data-required>
+                <option value="">Select…</option>
+                <option value="1">1</option>
+                <option value="1.5">1.5</option>
+                <option value="2">2</option>
+                <option value="2.5">2.5</option>
+                <option value="3">3</option>
+                <option value="3+">3+</option>
+              </select>
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="livingRooms">Living Areas <span class="required">*</span></label>
+              <select class="form-control" id="livingRooms" name="livingRooms" data-required>
+                <option value="">Select…</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4+">4+</option>
+              </select>
+              <span class="form-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="area">Total Area (sq ft)</label>
+              <input class="form-control" type="number" id="area" name="area"
+                placeholder="e.g. 1500" min="100" max="20000" />
+              <span class="form-hint">Optional — helps us provide a more accurate quote.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cleaningType">Cleaning Type <span class="required">*</span></label>
+              <select class="form-control" id="cleaningType" name="cleaningType" data-required>
+                <option value="">Select type…</option>
+                <option value="Standard Clean">Standard Clean</option>
+                <option value="Deep Clean">Deep Clean</option>
+                <option value="Move-In / Move-Out Clean">Move-In / Move-Out Clean</option>
+                <option value="Post-Renovation Clean">Post-Renovation Clean</option>
+              </select>
+              <span class="form-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="specialInstructions">Special Instructions</label>
+            <textarea class="form-control" id="specialInstructions" name="specialInstructions"
+              rows="3" placeholder="e.g. Please use fragrance-free products, focus on the kitchen, avoid the home office…"></textarea>
+          </div>
+
+          <!-- Photo Upload -->
+          <div class="form-group">
+            <label class="form-label">Upload Photos <span class="form-hint" style="display:inline;margin-left:.3rem;">(optional — help us see the space)</span></label>
+            <div class="file-upload-area" id="photoUploadArea" role="button" tabindex="0" aria-label="Click to upload photos or drag and drop">
+              <div class="file-upload-icon" aria-hidden="true">📷</div>
+              <div class="file-upload-text">
+                <strong>Click to upload</strong> or drag &amp; drop<br>
+                JPG, PNG or HEIC — up to 10MB each
+              </div>
+              <input type="file" id="photoInput" class="file-upload-input" accept="image/*" multiple aria-hidden="true" />
+            </div>
+            <div class="photo-previews" id="photoPreviews" role="list" aria-label="Uploaded photos"></div>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-outline btn-back">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+              Back
+            </button>
+            <button type="button" class="btn btn-primary btn-next">
+              Next: Schedule
+              <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Step 3: Schedule ───────────────────────────── -->
+        <div class="step-panel" id="step3" role="group" aria-labelledby="step3Heading">
+          <h3 id="step3Heading" style="color:var(--primary);margin-bottom:1.5rem;">Schedule &amp; Review</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cleanDate">Preferred Date <span class="required">*</span></label>
+              <input class="form-control" type="date" id="cleanDate" name="cleanDate" data-required />
+              <span class="form-error" role="alert"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="timeSlot">Preferred Time Slot <span class="required">*</span></label>
+              <select class="form-control" id="timeSlot" name="timeSlot" data-required>
+                <option value="">Select…</option>
+                <option value="Morning (8am – 12pm)">Morning (8am – 12pm)</option>
+                <option value="Midday (12pm – 3pm)">Midday (12pm – 3pm)</option>
+                <option value="Afternoon (3pm – 6pm)">Afternoon (3pm – 6pm)</option>
+                <option value="Flexible / Any Time">Flexible / Any Time</option>
+              </select>
+              <span class="form-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="additionalNotes">Additional Notes</label>
+            <textarea class="form-control" id="additionalNotes" name="additionalNotes"
+              rows="2" placeholder="Anything else we should know about access, parking, pets, etc."></textarea>
+          </div>
+
+          <!-- Summary -->
+          <h4 style="color:var(--primary);margin:1.75rem 0 1rem;">Booking Summary</h4>
+
+          <div class="summary-card">
+            <div class="summary-title">Personal Information</div>
+            <div class="summary-row">
+              <span class="label">Name</span>
+              <span class="value" id="sum-name">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Email</span>
+              <span class="value" id="sum-email">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Phone</span>
+              <span class="value" id="sum-phone">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Address</span>
+              <span class="value" id="sum-address">—</span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-title">House Details</div>
+            <div class="summary-row">
+              <span class="label">Bedrooms</span>
+              <span class="value" id="sum-bedrooms">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Bathrooms</span>
+              <span class="value" id="sum-bathrooms">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Total Area</span>
+              <span class="value" id="sum-area">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Cleaning Type</span>
+              <span class="value" id="sum-cleaning">—</span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-title">Schedule</div>
+            <div class="summary-row">
+              <span class="label">Date</span>
+              <span class="value" id="sum-date">—</span>
+            </div>
+            <div class="summary-row">
+              <span class="label">Time Slot</span>
+              <span class="value" id="sum-time">—</span>
+            </div>
+          </div>
+
+          <div class="alert alert-info">
+            <span aria-hidden="true">ℹ️</span>
+            After you submit, our team will review your request and contact you within <strong>24 hours</strong> with your personalized quote. No payment is required at this stage.
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-outline btn-back">
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+              Back
+            </button>
+            <button type="submit" class="btn btn-primary btn-lg">
+              Submit Booking Request
+              <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div><!-- /booking-card -->
+  </div>
+</main>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="navbar-logo" style="margin-bottom:1rem;display:inline-flex;" aria-label="SparkleHome">
+          <div class="logo-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L9 9H2l5.5 4-2.1 6.5L12 16l6.6 3.5L16.5 13 22 9h-7L12 2z"/></svg></div>
+          Sparkle<span>Home</span>
+        </a>
+        <p>Professional house cleaning services you can trust.</p>
+      </div>
+      <nav aria-label="Quick links">
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="booking.html">Book a Cleaning</a></li>
+          <li><a href="work-with-us.html">Careers</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Services">
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="booking.html">Standard Clean</a></li>
+          <li><a href="booking.html">Deep Clean</a></li>
+          <li><a href="booking.html">Move-In / Move-Out</a></li>
+        </ul>
+      </nav>
+      <address style="font-style:normal;">
+        <div class="footer-heading">Contact</div>
+        <div class="footer-contact">
+          <div class="contact-item"><span class="contact-icon" aria-hidden="true">📞</span><a href="tel:+15125550100">(512) 555-0100</a></div>
+          <div class="contact-item"><span class="contact-icon" aria-hidden="true">✉️</span><a href="mailto:hello@sparklehome.com">hello@sparklehome.com</a></div>
+        </div>
+      </address>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SparkleHome. All rights reserved.</span>
+      <nav class="footer-bottom-links" aria-label="Legal"><a href="#">Privacy</a><a href="#">Terms</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  // Set min date to today
+  document.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('cleanDate');
+    if (dateInput) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate() + 1).padStart(2, '0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+  });
+</script>
+</body>
+</html>
